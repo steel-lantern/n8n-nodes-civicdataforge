@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-civicdataforge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Run CivicDataForge live intelligence Actors for B2B leads, ad monitoring, e-commerce defects, and US public records",
   "license": "MIT",
   "author": {

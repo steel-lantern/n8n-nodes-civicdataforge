@@ -1,6 +1,6 @@
 # Validation and limits
 
-## Current package: 0.2.0
+## Current package: 0.2.1
 
 This is the [12-operation Apify connector](../README.md), not the separate [Rental Permits node](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits). The installable package is [n8n-nodes-civicdataforge on npm](https://www.npmjs.com/package/n8n-nodes-civicdataforge). Publication on npm is not n8n verification.
 
