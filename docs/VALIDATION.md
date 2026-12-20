@@ -1,5 +1,13 @@
 # Validation and limits
 
+## Current package: 0.2.0
+
+This is the [12-operation Apify connector](../README.md), not the separate [Rental Permits node](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits). The installable package is [n8n-nodes-civicdataforge on npm](https://www.npmjs.com/package/n8n-nodes-civicdataforge). Publication on npm is not n8n verification.
+
+The checks below describe earlier releases. They do not establish live results or approval for this version. To inspect the current source, compare the SHA-256 values in [PUBLIC-FILES.json](../PUBLIC-FILES.json) with the Git file contents, before any local line-ending conversion. The manifest covers the repository source, not the npm archive.
+
+## Historical checks: 0.1.x
+
 The 0.1.0 release preparation retains the tested 0.1.0-local.2 runtime implementation. TypeScript typecheck/build, 78 mocked tests, official n8n-node CLI lint and unsuppressed ESLint all passed again on October 6, 2026. No actual customer credentials, provider inference, paid evidence requests or purchases are used by these tests.
 
 Run from a clean checkout using Node 24 and npm:
@@ -67,4 +75,4 @@ Paid approvals default to empty. Tests cover exact scope/key/expiry binding, mal
 
 Official scanner 0.38.0 returned explicit `passed: true` after checking provenance metadata, fetching the attested source and analyzing source plus registry package with inline suppressions disabled. A fresh install with n8n-workflow 2.40.1 loaded the node and credential, exercised the free-quote fixture, and blocked unapproved paid execution before transport. npm signature auditing passed with 160 verified registry signatures and 26 verified attestations across that fresh installation. A separate live free check through the actual node and native n8n HTTP helper returned `scope_ready_not_evidence`; no payment or evidence collection occurred.
 
-Version 0.1.1 changes documentation and version metadata only. Prior native editor/agent results apply to unchanged runtime bytes; registry scanning must still run for each published version. n8n verification remains pending. The workflow creates neither a trusted-publisher relationship nor a Creator Portal submission. Internal review receipts and machine-specific harness files remain outside this repository.
+Version 0.1.1 changes documentation and version metadata only. Prior native editor/agent results apply to unchanged runtime bytes; registry scanning must still run for each published version. At the time of the 0.1.1 notes, n8n verification was pending. The workflow creates neither a trusted-publisher relationship nor a Creator Portal submission. Internal review receipts and machine-specific harness files remain outside this repository.
