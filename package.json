@@ -39,7 +39,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/equinoxaifinance-rgb/n8n-nodes-civicdataforge.git"
+    "url": "git+https://github.com/steel-lantern/n8n-nodes-civicdataforge.git"
   },
   "publishConfig": {
     "access": "public",
