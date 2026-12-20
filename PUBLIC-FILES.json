@@ -1,7 +1,7 @@
 {
   "schema": "civicdataforge.public-source-manifest.v1",
   "package_version": "0.2.1",
-  "npm_published": false,
+  "npm_published": true,
   "files": {
     ".github/workflows/publish.yml": "bff283c3403be37cbf2f1909fa44eaca21049dc4610f288c6c3c3f124b7c3d34",
     ".gitignore": "f246384a20cb2d65aa93c714d8ae7ceb5d329f1421380beaa2ba6dad28af8c2f",
@@ -26,5 +26,5 @@
     "tsconfig.json": "e9abf702db9c58b2851a0e3978efdf55e05049c869b5ac6cc1e0d45d3b9f5002"
   },
   "note": "SHA-256 of Git blob contents for reviewed public files. Excludes this manifest, generated dist, and dependencies. The published npm archive has separate integrity metadata.",
-  "latest_verified_published_version": "0.2.0"
+  "latest_verified_published_version": "0.2.1"
 }
