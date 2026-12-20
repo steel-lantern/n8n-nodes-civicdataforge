@@ -7,7 +7,7 @@ npm publisher relationship is created by this repository.
 
 ## First publication
 
-Version 0.1.0 was published on October 6, 2026 through [GitHub Actions run 37446661910](https://github.com/equinoxaifinance-rgb/n8n-nodes-civicdataforge/actions/runs/37446661910). Registry readback confirmed maintainer `civicdataforge` and author CivicDataForge. The bootstrap procedure below is historical context; do not repeat first-publication token setup for an existing release. Use the approved trusted publisher for subsequent versions.
+Version 0.1.0 was published on October 6, 2026 through [GitHub Actions run 37446661910](https://github.com/steel-lantern/n8n-nodes-civicdataforge/actions/runs/37446661910). Registry readback confirmed maintainer `civicdataforge` and author CivicDataForge. The bootstrap procedure below is historical context; do not repeat first-publication token setup for an existing release. Use the approved trusted publisher for subsequent versions.
 
 npm requires a package to exist before configuring a trusted publisher. For an
 initial GitHub Actions publication, an owner can separately authorize a narrowly
@@ -27,7 +27,7 @@ substitute an ordinary local publish for that requirement.
 
 The owner must explicitly authorize npm's publisher relationship for:
 
-- GitHub owner: `equinoxaifinance-rgb`
+- GitHub owner: `steel-lantern`
 - Repository: `n8n-nodes-civicdataforge`
 - Workflow filename: `publish.yml`
 - GitHub-hosted runner; explicit publish permission for this exact package (a stage-only grant does not authorize publish)
