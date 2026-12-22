@@ -2,14 +2,12 @@ export const APIFY_BASE = 'https://api.apify.com/v2/acts';
 
 export type OperationId =
 	| 'aiCitationQa'
-	| 'amazonReviewDefects'
 	| 'atsJobs'
 	| 'buildingPermits'
 	| 'bulkEmailVerifier'
 	| 'googleAdsTransparency'
 	| 'linkedinAds'
 	| 'mobileReleaseBugs'
-	| 'redditBuyingIntent'
 	| 'retailPriceWatch'
 	| 'rfpAlerts'
 	| 'shortformTranscripts';
@@ -69,21 +67,6 @@ export function buildActorPlan(
 				...(urls.length ? { urls } : {}),
 				...(answerText ? { answerText } : {}),
 				...(expectedTerms.length ? { expectedTerms } : {}),
-			};
-			break;
-		}
-		case 'amazonReviewDefects': {
-			actorSlug = 'civicdataforge~amazon-review-defect-alerts';
-			timeoutMs = 180_000;
-			const asins = parseList(params.asins).map((a) => a.toUpperCase());
-			if (!asins.length || asins.some((a) => !/^[A-Z0-9]{10}$/.test(a))) {
-				throw new ValidationFailure('INVALID_ASIN', 'Provide one or more valid 10-character Amazon ASINs.');
-			}
-			body = {
-				asins,
-				marketplace: String(params.marketplace ?? 'US').toUpperCase(),
-				watchlist: String(params.watchlist ?? 'fba-watch').trim() || 'fba-watch',
-				maxReviewsPerAsin: clampInt(params.maxReviewsPerAsin, 25, 5, 100),
 			};
 			break;
 		}
@@ -172,26 +155,6 @@ export function buildActorPlan(
 				platform: String(params.platform ?? 'ios').toLowerCase() === 'android' ? 'android' : 'ios',
 				country: String(params.country ?? 'us').trim().toLowerCase() || 'us',
 				maxReviews: clampInt(params.maxReviews, 100, 10, 500),
-			};
-			break;
-		}
-		case 'redditBuyingIntent': {
-			actorSlug = 'civicdataforge~reddit-buying-intent-fast-scraper';
-			const queries = parseList(params.queries);
-			const subreddits = parseList(params.subreddits).map((s) => s.replace(/^r\//i, ''));
-			if (!queries.length && !subreddits.length) {
-				throw new ValidationFailure('MISSING_REDDIT_TARGET', 'Provide at least one subreddit or search query.');
-			}
-			body = {
-				...(queries.length ? { queries } : {}),
-				...(subreddits.length ? { subreddits } : {}),
-				sort: String(params.sort ?? 'new'),
-				timeRange: String(params.timeRange ?? 'week'),
-				maxPostsPerSource: clampInt(params.maxPostsPerSource, 25, 1, 250),
-				classifyBuyingIntent: params.classifyBuyingIntent !== false,
-				minIntentScore: clampInt(params.minIntentScore, 0, 0, 100),
-				watchlist: String(params.watchlist ?? '').trim(),
-				onlyNewPosts: params.onlyNewPosts === true,
 			};
 			break;
 		}

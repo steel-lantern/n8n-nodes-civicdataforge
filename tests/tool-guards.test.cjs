@@ -7,7 +7,7 @@ const { buildActorPlan } = require('../dist/nodes/CivicDataForge/core.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
-test('node opts into usableAsTool and defines 4 resources with 12 total operations', () => {
+test('node opts into usableAsTool and defines 4 resources with 10 total operations', () => {
 	const node = new CivicDataForge();
 	assert.equal(node.description.usableAsTool, true);
 
@@ -19,8 +19,8 @@ test('node opts into usableAsTool and defines 4 resources with 12 total operatio
 	assert.equal(opProps.length, 4);
 
 	const allOps = opProps.flatMap((p) => p.options.map((o) => o.value));
-	assert.equal(allOps.length, 12);
-	assert.equal(new Set(allOps).size, 12);
+	assert.equal(allOps.length, 10);
+	assert.equal(new Set(allOps).size, 10);
 
 	for (const op of allOps) {
 		assert.doesNotThrow(

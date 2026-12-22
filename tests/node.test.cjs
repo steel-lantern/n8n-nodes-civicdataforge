@@ -49,8 +49,8 @@ test('node executes authenticated Apify sync run and links pairedItem for multip
 });
 
 test('node throws NodeOperationError on validation failure when continueOnFail is false', async () => {
-	const ctx = createContext([{ operation: 'amazonReviewDefects', asins: 'TOO_SHORT' }], async () => []);
-	await assert.rejects(() => CivicDataForge.prototype.execute.call(ctx), /valid 10-character Amazon ASINs/);
+	const ctx = createContext([{ operation: 'bulkEmailVerifier', emails: '' }], async () => []);
+	await assert.rejects(() => CivicDataForge.prototype.execute.call(ctx), /Provide at least one email address/);
 	assert.equal(ctx.calls.length, 0);
 });
 

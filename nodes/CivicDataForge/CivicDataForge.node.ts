@@ -97,14 +97,8 @@ export class CivicDataForge implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['ecommerceApps'] } },
-				default: 'amazonReviewDefects',
+				default: 'mobileReleaseBugs',
 				options: [
-					{
-						name: 'Amazon Review Defect Audit',
-						value: 'amazonReviewDefects',
-						description: 'Extract Amazon 5-star histograms, aspect pos/neg counts, and defect spikes with zero login',
-						action: 'Audit amazon review defects',
-					},
 					{
 						name: 'Mobile App Release Bugs',
 						value: 'mobileReleaseBugs',
@@ -125,7 +119,7 @@ export class CivicDataForge implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['leadGeneration'] } },
-				default: 'redditBuyingIntent',
+				default: 'bulkEmailVerifier',
 				options: [
 					{
 						name: 'ATS Jobs Scraper',
@@ -138,12 +132,6 @@ export class CivicDataForge implements INodeType {
 						value: 'bulkEmailVerifier',
 						description: 'Verify email deliverability, MX/SMTP, disposable domains, and catch-all status',
 						action: 'Verify email addresses',
-					},
-					{
-						name: 'Reddit Buying-Intent Leads',
-						value: 'redditBuyingIntent',
-						description: 'Scrape Reddit with built-in buying-intent scoring and scheduled watchlist deduplication',
-						action: 'Find reddit buying intent leads',
 					},
 				],
 			},
@@ -213,78 +201,6 @@ export class CivicDataForge implements INodeType {
 				typeOptions: { minValue: 1, maxValue: 2000 },
 				displayOptions: { show: { resource: ['publicRecords'], operation: ['buildingPermits'] } },
 				description: 'Max number of results to return',
-			},
-
-			// --- Amazon Review Defect Audit ---
-			{
-				displayName: 'Amazon ASINs',
-				name: 'asins',
-				type: 'string',
-				default: 'B09G9FPHY6',
-				required: true,
-				displayOptions: { show: { resource: ['ecommerceApps'], operation: ['amazonReviewDefects'] } },
-				description: 'Comma-separated 10-character Amazon ASINs (e.g. B09G9FPHY6)',
-			},
-			{
-				displayName: 'Marketplace',
-				name: 'marketplace',
-				type: 'options',
-				default: 'US',
-				displayOptions: { show: { resource: ['ecommerceApps'], operation: ['amazonReviewDefects'] } },
-				options: [
-					{ name: 'Australia (AU)', value: 'AU' },
-					{ name: 'Canada (CA)', value: 'CA' },
-					{ name: 'France (FR)', value: 'FR' },
-					{ name: 'Germany (DE)', value: 'DE' },
-					{ name: 'Japan (JP)', value: 'JP' },
-					{ name: 'United Kingdom (UK)', value: 'UK' },
-					{ name: 'United States (US)', value: 'US' },
-				],
-				description: 'Amazon storefront marketplace',
-			},
-
-			// --- Reddit Buying-Intent Leads ---
-			{
-				displayName: 'Subreddits',
-				name: 'subreddits',
-				type: 'string',
-				default: 'smallbusiness, SaaS',
-				displayOptions: { show: { resource: ['leadGeneration'], operation: ['redditBuyingIntent'] } },
-				description: 'Comma-separated subreddit names without r/ prefix',
-			},
-			{
-				displayName: 'Search Queries',
-				name: 'queries',
-				type: 'string',
-				default: 'recommend',
-				displayOptions: { show: { resource: ['leadGeneration'], operation: ['redditBuyingIntent'] } },
-				description: 'Comma-separated keywords or buying-intent phrases',
-			},
-			{
-				displayName: 'Max Posts Per Source',
-				name: 'maxPostsPerSource',
-				type: 'number',
-				default: 10,
-				typeOptions: { minValue: 1, maxValue: 250 },
-				displayOptions: { show: { resource: ['leadGeneration'], operation: ['redditBuyingIntent'] } },
-				description: 'Maximum Reddit posts to fetch per query/subreddit',
-			},
-			{
-				displayName: 'Minimum Intent Score',
-				name: 'minIntentScore',
-				type: 'number',
-				default: 0,
-				typeOptions: { minValue: 0, maxValue: 100 },
-				displayOptions: { show: { resource: ['leadGeneration'], operation: ['redditBuyingIntent'] } },
-				description: 'Filter posts to those scoring at or above this buying-intent threshold (0-100)',
-			},
-			{
-				displayName: 'Only Export New Posts',
-				name: 'onlyNewPosts',
-				type: 'boolean',
-				default: false,
-				displayOptions: { show: { resource: ['leadGeneration'], operation: ['redditBuyingIntent'] } },
-				description: 'Whether to skip post IDs already exported in previous runs of this watchlist',
 			},
 
 			// --- Google Ads Transparency ---
@@ -481,10 +397,8 @@ export class CivicDataForge implements INodeType {
 				displayOptions: {
 					show: {
 						operation: [
-							'amazonReviewDefects',
 							'atsJobs',
 							'linkedinAds',
-							'redditBuyingIntent',
 							'retailPriceWatch',
 							'rfpAlerts',
 						],
@@ -516,13 +430,6 @@ export class CivicDataForge implements INodeType {
 					'city',
 					'minEstimatedCost',
 					'limit',
-					'asins',
-					'marketplace',
-					'subreddits',
-					'queries',
-					'maxPostsPerSource',
-					'minIntentScore',
-					'onlyNewPosts',
 					'domains',
 					'maxAdsPerTarget',
 					'auditLandingPage',

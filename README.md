@@ -1,6 +1,6 @@
 # CivicDataForge for n8n
 
-Run 12 [CivicDataForge tools](https://apify.com/civicdataforge) from a self-hosted n8n workflow. Check citations, follow contract amendments or track a competitor’s ads. Each result becomes an item you can route to a spreadsheet, alert or review queue.
+Run 10 live [CivicDataForge tools](https://apify.com/civicdataforge) from a self-hosted n8n workflow. Check citations, follow contract amendments, verify email lists, or track competitor ads. Inspect capped 5-row live `REPORT.html` briefs and CSV previews before running at the [CivicDataForge Data Shop](https://civicdataforge.steellantern.com/data-shop).
 
 [CivicDataForge](https://civicdataforge.steellantern.com/) is a [Steel Lantern](https://steellantern.com/) product. For **short-term rental permits**, use [CivicDataForge Rental Permits](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits) instead. The building permit operation below is for construction leads.
 
@@ -13,12 +13,10 @@ Run 12 [CivicDataForge tools](https://apify.com/civicdataforge) from a self-host
 | **Ad Intelligence** | Google Ads Transparency | [google-ads-transparency-all-in](https://apify.com/civicdataforge/google-ads-transparency-all-in) |
 | **Ad Intelligence** | LinkedIn Ad Library | [linkedin-ad-change-watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) |
 | **Ad Intelligence** | Shortform Video Transcripts | [shortform-video-transcript-extractor](https://apify.com/civicdataforge/shortform-video-transcript-extractor) |
-| **E-Commerce & App** | Amazon Review Defect Audit | [amazon-review-defect-alerts](https://apify.com/civicdataforge/amazon-review-defect-alerts) |
 | **E-Commerce & App** | Mobile App Release Bugs | [mobile-release-incident-feed](https://apify.com/civicdataforge/mobile-release-incident-feed) |
 | **E-Commerce & App** | Retail Price & Stock Watch | [retail-price-stock-watch](https://apify.com/civicdataforge/retail-price-stock-watch) |
 | **Lead Generation** | ATS Jobs Scraper | [job-feed-cleanup](https://apify.com/civicdataforge/job-feed-cleanup) |
 | **Lead Generation** | Bulk Email Verifier | [bulk-email-verifier-deliverability](https://apify.com/civicdataforge/bulk-email-verifier-deliverability) |
-| **Lead Generation** | Reddit Buying-Intent Leads | [reddit-buying-intent-fast-scraper](https://apify.com/civicdataforge/reddit-buying-intent-fast-scraper) |
 | **Public Records & AI QA** | AI Citation QA | [ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) |
 | **Public Records & AI QA** | Government RFP Tracker | [rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) |
 | **Public Records & AI QA** | US Building Permit Leads | [permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) |
@@ -50,7 +48,7 @@ This node sets `usableAsTool: true`, so you can attach **CivicDataForge** direct
 
 ## Stateful Watchlists
 
-Operations that support change-tracking (`Amazon Review Defect Audit`, `ATS Jobs Scraper`, `LinkedIn Ad Library`, `Reddit Buying-Intent Leads`, `Retail Price & Stock Watch`, and `Government RFP Tracker`) accept a **Watchlist Name**. Reuse the same watchlist name across scheduled n8n runs to track deltas, detect spikes, and avoid duplicate exports.
+Operations that support change-tracking (`ATS Jobs Scraper`, `LinkedIn Ad Library`, `Retail Price & Stock Watch`, and `Government RFP Tracker`) accept a **Watchlist Name**. Reuse the same watchlist name across scheduled n8n runs to track deltas, detect spikes, and avoid duplicate exports.
 
 ## Development & Verification
 
