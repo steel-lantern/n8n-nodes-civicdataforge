@@ -156,11 +156,11 @@ export function buildActorPlan(productKey: string, filters: unknown, limit: unkn
 		if (!Number.isInteger(rows) || rows < 1) throw new ValidationFailure('BAD_LIMIT', 'Limit must be a whole number of 1 or more.');
 		body[product.limitField] = rows;
 	}
-	// An empty or wrong spending limit stops here. It never means "no limit".
-	const spend = Number(maxSpendUsd);
-	if (!Number.isFinite(spend) || spend <= 0) throw new ValidationFailure('BAD_SPENDING_LIMIT', 'Spending Limit must be more than 0 US dollars.');
+	// 0 means no extra limit: Limit already sets how many results are bought.
+	const spend = Number(maxSpendUsd ?? 0);
+	if (!Number.isFinite(spend) || spend < 0) throw new ValidationFailure('BAD_SPENDING_LIMIT', 'Spending Limit must be 0 or more US dollars.');
 	return {
-		url: `${APIFY_BASE}/${product.actorId}/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=${spend}`,
+		url: `${APIFY_BASE}/${product.actorId}/run-sync-get-dataset-items?timeout=280${spend ? `&maxTotalChargeUsd=${spend}` : ''}`,
 		timeoutMs: 295_000,
 		body,
 	};

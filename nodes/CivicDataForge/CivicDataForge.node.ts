@@ -185,9 +185,9 @@ export class CivicDataForge implements INodeType {
 				displayName: 'Spending Limit (USD)',
 				name: 'maxSpendUsd',
 				type: 'number',
-				typeOptions: { minValue: 0.01, numberPrecision: 2 },
-				default: 1,
-				description: 'The most one run may charge to your Apify account. Each input item starts its own run.',
+				typeOptions: { minValue: 0, numberPrecision: 2 },
+				default: 0,
+				description: 'Optional. The most one run may charge to your Apify account. Leave it at 0 for no extra limit: Limit already sets how many results you buy. Each input item starts its own run.',
 			},
 		],
 	};
@@ -210,7 +210,7 @@ export class CivicDataForge implements INodeType {
 					this.getNodeParameter('product', i) as string,
 					this.getNodeParameter('filters', i, '{}'),
 					this.getNodeParameter('limit', i, 50),
-					this.getNodeParameter('maxSpendUsd', i),
+					this.getNodeParameter('maxSpendUsd', i, 0),
 				);
 				const response = await this.helpers.httpRequestWithAuthentication.call(
 					this,

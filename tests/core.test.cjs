@@ -19,8 +19,9 @@ test('nothing is sent on bad filters, an unknown product, a bad limit or a missi
 	assert.equal(code('googleAdsTransparency', '{}', 5, 1), 'UNKNOWN_PRODUCT');
 	assert.equal(code('constructor', '{}', 5, 1), 'UNKNOWN_PRODUCT');
 	for (const bad of [0, -1, 1.5, 'x', undefined]) assert.equal(code('buildingPermits', '{}', bad, 1), 'BAD_LIMIT');
-	for (const bad of [0, -1, 'x', undefined, '']) assert.equal(code('buildingPermits', '{}', 5, bad), 'BAD_SPENDING_LIMIT');
+	for (const bad of [-1, 'x']) assert.equal(code('buildingPermits', '{}', 5, bad), 'BAD_SPENDING_LIMIT');
 	assert.equal(code('buildingPermits', { cities: ['austin'] }, 5, 1), null);
+	for (const none of [0, undefined]) assert.ok(!buildActorPlan('buildingPermits', '{}', 5000, none).url.includes('maxTotalChargeUsd'), 'a big order is never cut short by a limit nobody set');
 });
 
 test('rows come back as they are; one object is one row; nothing is no rows', () => {

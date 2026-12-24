@@ -42,10 +42,10 @@ Get official US government records in an n8n workflow: contractors, trucking com
 
 1. Connect a Manual Trigger to **CivicDataForge** and select your saved credential.
 2. Pick a **Product**. **Filters** opens with an example that works.
-3. Set **Limit** to 5 and leave **Spending Limit (USD)** at 1.
+3. Set **Limit** to 5.
 4. Execute the node and look at the rows.
 
-You pay Apify for the results you get. The node starts one run for every incoming item, and the spending limit counts for each run, so start with one item. Keep your token in n8n credentials, never in a prompt or an exported workflow. A run may take up to 280 seconds. If it times out, look at your Apify run history before you retry.
+You pay Apify for the results you get. **Limit** sets how many you buy in one run. **Spending Limit (USD)** is optional and off at 0; if you set it, the run stops there. The node starts one run for every incoming item, so start with one item. Keep your token in n8n credentials, never in a prompt or an exported workflow. A run may take up to 280 seconds. If it times out, look at your Apify run history before you retry.
 
 ## Filters
 
