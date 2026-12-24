@@ -28,6 +28,8 @@ Get official US government records in an n8n workflow: contractors, trucking com
 
 ## Installation
 
+The node installs from npm in a self-hosted n8n and needs an Apify token.
+
 ### Self-Hosted n8n
 1. Open **Settings → Community Nodes** in your n8n instance.
 2. Select **Install** and enter `n8n-nodes-civicdataforge`.
