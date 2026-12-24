@@ -1,25 +1,30 @@
 # CivicDataForge for n8n
 
-Run 10 live [CivicDataForge tools](https://apify.com/civicdataforge) from a self-hosted n8n workflow. Check citations, follow contract amendments, verify email lists, or track competitor ads. Inspect capped 5-row live `REPORT.html` briefs and CSV previews before running at the [CivicDataForge Data Shop](https://civicdataforge.steellantern.com/data-shop).
+Get official US government records in an n8n workflow: contractors, trucking companies, building permits, government bids, distressed property, inspections and sanctions lists.
 
-[CivicDataForge](https://civicdataforge.steellantern.com/) is a [Steel Lantern](https://steellantern.com/) product. For **short-term rental permits**, use [CivicDataForge Rental Permits](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits) instead. The building permit operation below is for construction leads.
+[CivicDataForge](https://civicdataforge.steellantern.com/) is a [Steel Lantern](https://steellantern.com/) product. The site has [a page for each product](https://civicdataforge.steellantern.com/#records) with real rows and its price. To check whether one address has a **short-term rental permit**, use [CivicDataForge Rental Permits](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits) instead.
 
-**Before running:** Installation does not include Apify usage. Check the linked Actor’s pricing before you run it. The node sends a separate request for every incoming item. Start with one item and review the result before scheduling a batch.
+**Upgrading from 0.2.1 or older?** The products behind those versions are gone. Delete the old step, add the CivicDataForge node again and pick a product. An old step stops with that message and charges nothing.
 
-## Resources & Operations
+## Products
 
-| Resource | Operation | Backing Actor |
+| Product | What you get | On Apify |
 |---|---|---|
-| **Ad Intelligence** | Google Ads Transparency | [google-ads-transparency-all-in](https://apify.com/civicdataforge/google-ads-transparency-all-in) |
-| **Ad Intelligence** | LinkedIn Ad Library | [linkedin-ad-change-watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) |
-| **Ad Intelligence** | Shortform Video Transcripts | [shortform-video-transcript-extractor](https://apify.com/civicdataforge/shortform-video-transcript-extractor) |
-| **E-Commerce & App** | Mobile App Release Bugs | [mobile-release-incident-feed](https://apify.com/civicdataforge/mobile-release-incident-feed) |
-| **E-Commerce & App** | Retail Price & Stock Watch | [retail-price-stock-watch](https://apify.com/civicdataforge/retail-price-stock-watch) |
-| **Lead Generation** | ATS Jobs Scraper | [job-feed-cleanup](https://apify.com/civicdataforge/job-feed-cleanup) |
-| **Lead Generation** | Bulk Email Verifier | [bulk-email-verifier-deliverability](https://apify.com/civicdataforge/bulk-email-verifier-deliverability) |
-| **Public Records & AI QA** | AI Citation QA | [ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) |
-| **Public Records & AI QA** | Government RFP Tracker | [rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) |
-| **Public Records & AI QA** | US Building Permit Leads | [permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) |
+| Building Permits | New permits with contractor, project value, trade and address | [Fields and price](https://apify.com/civicdataforge/building-permits-scraper) |
+| Child Care Centers | License files of 15 states | [Fields and price](https://apify.com/civicdataforge/multistate-childcare-licensing) |
+| Contractor Licenses | Check licenses in 14 states and New York City, or list licensed contractors | [Fields and price](https://apify.com/civicdataforge/contractor-license-lookup) |
+| Distressed Property | Unpaid tax, foreclosure, vacant and code violation records with the owner | [Fields and price](https://apify.com/civicdataforge/property-violations) |
+| EPA Facilities | Violations, penalties and inspections | [Fields and price](https://apify.com/civicdataforge/epa-echo-facility-compliance) |
+| Florida Vacation Rental Licenses | State licenses joined to county tax rolls | [Fields and price](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals) |
+| Government Contracts and Bids | SAM.gov, state, city and school bids, and federal grants | [Fields and price](https://apify.com/civicdataforge/sam-gov-bids-scraper) |
+| Healthcare Exclusions | Names against the OIG and New York Medicaid lists. A person must review each match | [Fields and price](https://apify.com/civicdataforge/leie-exclusion-screening) |
+| New York City Film Permits | Shoots by borough, ZIP, street and date | [Fields and price](https://apify.com/civicdataforge/nyc-film-permits) |
+| Restaurants | New openings and failed health inspections | [Fields and price](https://apify.com/civicdataforge/restaurant-inspection-scores) |
+| Sanctions Check | Names against US, UK and EU lists. A person must review each match | [Fields and price](https://apify.com/civicdataforge/cross-border-restricted-party-evidence) |
+| Short-Term Rental Permits | Rental owners and managers from official permit lists | [Fields and price](https://apify.com/civicdataforge/str-permit-registry) |
+| Texas Child Care | Licensed operations with contacts and inspections | [Fields and price](https://apify.com/civicdataforge/texas-childcare-licensing) |
+| Trucking Companies and Brokers | Check carriers by USDOT, MC number or name, or list them by insurance and license events | [Fields and price](https://apify.com/civicdataforge/fmcsa-carrier-authority-leads) |
+| West Hollywood Film Permits | Productions with company, date and street | [Fields and price](https://apify.com/civicdataforge/la-film-permits) |
 
 ## Installation
 
@@ -33,22 +38,22 @@ Run 10 live [CivicDataForge tools](https://apify.com/civicdataforge) from a self
 2. In n8n, create a new **CivicDataForge API** credential and paste your token into **Apify API Token**.
 3. Click **Test** — n8n verifies the token with a read-only `GET https://api.apify.com/v2/users/me` request.
 
-## First run: check one citation
+## First run
 
 1. Connect a Manual Trigger to **CivicDataForge** and select your saved credential.
-2. Choose **Public Records & AI QA** → **AI Citation QA**.
-3. Enter `https://steellantern.com/` in **Cited URLs**. Set **Expected Claim Terms** to `Steel Lantern`.
-4. Execute the node once. Inspect the returned rows for the URL, response status and any redirect before forwarding the result. Finding a term does not prove a claim.
+2. Pick a **Product**. **Filters** opens with an example that works.
+3. Set **Limit** to 5 and leave **Spending Limit (USD)** at 1.
+4. Execute the node and look at the rows.
 
-Keep your token in n8n credentials, never in a prompt or exported workflow. If a run times out, check your Apify run history before retrying to avoid a second billable request.
+You pay Apify for the results you get. The node starts one run for every incoming item, and the spending limit counts for each run, so start with one item. Keep your token in n8n credentials, never in a prompt or an exported workflow. A run may take up to 280 seconds. If it times out, look at your Apify run history before you retry.
 
-## AI Agent Tool Usage
+## Filters
 
-This node sets `usableAsTool: true`, so you can attach **CivicDataForge** directly as a tool to any n8n AI Agent node alongside your workflows.
+**Filters** is the product's own input as JSON. The Input tab on its Apify page lists every field. **Limit** sets the number of results for you, so leave that field out.
 
-## Stateful Watchlists
+## AI Agent tool
 
-Operations that support change-tracking (`ATS Jobs Scraper`, `LinkedIn Ad Library`, `Retail Price & Stock Watch`, and `Government RFP Tracker`) accept a **Watchlist Name**. Reuse the same watchlist name across scheduled n8n runs to track deltas, detect spikes, and avoid duplicate exports.
+This node sets `usableAsTool: true`, so you can attach **CivicDataForge** as a tool to an n8n AI Agent.
 
 ## Development & Verification
 

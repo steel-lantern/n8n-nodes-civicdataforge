@@ -1,155 +1,46 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const {
-	APIFY_BASE,
-	buildActorPlan,
-	clampInt,
-	normalizeDatasetItems,
-	parseList,
-	ValidationFailure,
-} = require('../dist/nodes/CivicDataForge/core.js');
+const { PRODUCTS, buildActorPlan, normalizeDatasetItems } = require('../dist/nodes/CivicDataForge/core.js');
 
-test('parseList splits commas and newlines and trims blanks', () => {
-	assert.deepEqual(parseList(' a, b\n c , , '), ['a', 'b', 'c']);
-	assert.deepEqual(parseList([' x ', '', 'y']), ['x', 'y']);
-	assert.deepEqual(parseList(null), []);
-});
-
-test('clampInt bounds values and handles invalid input', () => {
-	assert.equal(clampInt(500, 25, 1, 100), 100);
-	assert.equal(clampInt(-5, 25, 1, 100), 1);
-	assert.equal(clampInt('not-a-number', 25, 1, 100), 25);
-	assert.equal(clampInt(42.9, 25, 1, 100), 42);
-});
-
-test('normalizeDatasetItems handles arrays, objects, primitives, and null', () => {
-	assert.deepEqual(normalizeDatasetItems([{ a: 1 }, 'raw']), [{ a: 1 }, { value: 'raw' }]);
-	assert.deepEqual(normalizeDatasetItems({ ok: true }), [{ ok: true }]);
-	assert.deepEqual(normalizeDatasetItems(null), []);
-});
-
-test('buildActorPlan builds valid plans for all 10 live CivicDataForge actors', () => {
-	const cases = [
-		[
-			'aiCitationQa',
-			{ urls: 'https://apify.com/, https://docs.apify.com/', expectedTerms: 'Apify' },
-			'civicdataforge~ai-citation-qa',
-			(b) => assert.deepEqual(b.urls, ['https://apify.com/', 'https://docs.apify.com/']),
-		],
-		[
-			'atsJobs',
-			{ boards: 'greenhouse:stripe, ashby:notion', keyword: 'engineer', onlyNewSinceLastRun: true },
-			'civicdataforge~job-feed-cleanup',
-			(b) => {
-				assert.deepEqual(b.boards, ['greenhouse:stripe', 'ashby:notion']);
-				assert.equal(b.onlyNewSinceLastRun, true);
-			},
-		],
-		[
-			'buildingPermits',
-			{ city: 'chicago', limit: 15, minEstimatedCost: 50000 },
-			'civicdataforge~permit-milestone-leads',
-			(b) => {
-				assert.equal(b.city, 'chicago');
-				assert.equal(b.limit, 15);
-				assert.equal(b.minEstimatedCost, 50000);
-				assert.equal(b.includeStreet, true);
-			},
-		],
-		[
-			'bulkEmailVerifier',
-			{ emails: 'support@apify.com, sales@apify.com' },
-			'civicdataforge~bulk-email-verifier-deliverability',
-			(b) => {
-				assert.deepEqual(b.emails, ['support@apify.com', 'sales@apify.com']);
-				assert.equal(b.deduplicate, true);
-			},
-		],
-		[
-			'googleAdsTransparency',
-			{ domains: 'hubspot.com', maxAdsPerTarget: 25, auditLandingPage: true },
-			'civicdataforge~google-ads-transparency-all-in',
-			(b) => {
-				assert.deepEqual(b.domains, ['hubspot.com']);
-				assert.equal(b.maxAdsPerTarget, 25);
-				assert.equal(b.auditLandingPage, true);
-			},
-		],
-		[
-			'linkedinAds',
-			{ keyword: 'hubspot', maxAds: 12, enrichLandingPage: true, watchlist: 'li-1' },
-			'civicdataforge~linkedin-ad-change-watch',
-			(b) => {
-				assert.equal(b.keyword, 'hubspot');
-				assert.equal(b.maxAds, 12);
-				assert.equal(b.enrichLandingPage, true);
-			},
-		],
-		[
-			'mobileReleaseBugs',
-			{ appId: '324684580', platform: 'ios', maxReviews: 40 },
-			'civicdataforge~mobile-release-incident-feed',
-			(b) => {
-				assert.equal(b.appId, '324684580');
-				assert.equal(b.platform, 'ios');
-				assert.equal(b.maxReviews, 40);
-			},
-		],
-		[
-			'retailPriceWatch',
-			{ productUrls: 'https://www.scrapingcourse.com/ecommerce/product/abominable-hoodie/' },
-			'civicdataforge~retail-price-stock-watch',
-			(b) => assert.equal(b.productUrls.length, 1),
-		],
-		[
-			'rfpAlerts',
-			{ keyword: 'cybersecurity', maxResults: 10 },
-			'civicdataforge~rfp-amendment-alerts',
-			(b) => {
-				assert.equal(b.keyword, 'cybersecurity');
-				assert.equal(b.maxResults, 10);
-			},
-		],
-		[
-			'shortformTranscripts',
-			{ videoUrls: 'https://www.youtube.com/watch?v=jNQXAC9IVRw' },
-			'civicdataforge~shortform-video-transcript-extractor',
-			(b) => {
-				assert.deepEqual(b.videoUrls, ['https://www.youtube.com/watch?v=jNQXAC9IVRw']);
-				assert.equal(b.extractHookAndCta, true);
-			},
-		],
-	];
-
-	for (const [op, params, expectedSlug, checkBody] of cases) {
-		const plan = buildActorPlan(op, params);
-		assert.equal(plan.operation, op);
-		assert.equal(plan.actorSlug, expectedSlug);
-		assert.ok(plan.url.startsWith(`${APIFY_BASE}/${expectedSlug}/run-sync-get-dataset-items?timeout=`));
-		checkBody(plan.body);
+test('every product runs by its permanent id, with a working example, the row limit and the spending limit', () => {
+	assert.equal(Object.keys(PRODUCTS).length, 15);
+	assert.equal(new Set(Object.values(PRODUCTS).map((p) => p.actorId)).size, 15);
+	for (const [key, p] of Object.entries(PRODUCTS)) {
+		const plan = buildActorPlan(key, p.example, 7, 0.5);
+		assert.equal(plan.url, `https://api.apify.com/v2/acts/${p.actorId}/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=0.5`);
+		assert.deepEqual(plan.body, { ...JSON.parse(p.example), ...(p.limitField ? { [p.limitField]: 7 } : {}) });
 	}
 });
 
-test('buildActorPlan rejects missing or invalid required inputs with ValidationFailure', () => {
-	const badCases = [
-		['aiCitationQa', {}, 'MISSING_URLS'],
-		['atsJobs', { boards: '' }, 'MISSING_BOARDS'],
-		['bulkEmailVerifier', { emails: '' }, 'MISSING_EMAILS'],
-		['googleAdsTransparency', { domains: '' }, 'MISSING_DOMAINS'],
-		['linkedinAds', {}, 'MISSING_LINKEDIN_QUERY'],
-		['mobileReleaseBugs', { appId: '' }, 'MISSING_APP_ID'],
-		['retailPriceWatch', { productUrls: '' }, 'MISSING_PRODUCT_URLS'],
-		['rfpAlerts', { keyword: '' }, 'MISSING_RFP_KEYWORD'],
-		['shortformTranscripts', { videoUrls: '' }, 'MISSING_VIDEO_URLS'],
-		['amazonReviewDefects', {}, 'UNKNOWN_OPERATION'],
-		['redditBuyingIntent', {}, 'UNKNOWN_OPERATION'],
-		['unknownOp', {}, 'UNKNOWN_OPERATION'],
-	];
+test('nothing is sent on bad filters, an unknown product, a bad limit or a missing spending limit', () => {
+	const code = (...a) => { try { buildActorPlan(...a); return null; } catch (e) { return e.code; } };
+	assert.equal(code('buildingPermits', '{"cities":', 5, 1), 'FILTERS_NOT_JSON');
+	assert.equal(code('buildingPermits', '[1]', 5, 1), 'FILTERS_NOT_JSON');
+	assert.equal(code('googleAdsTransparency', '{}', 5, 1), 'UNKNOWN_PRODUCT');
+	assert.equal(code('constructor', '{}', 5, 1), 'UNKNOWN_PRODUCT');
+	for (const bad of [0, -1, 1.5, 'x', undefined]) assert.equal(code('buildingPermits', '{}', bad, 1), 'BAD_LIMIT');
+	for (const bad of [0, -1, 'x', undefined, '']) assert.equal(code('buildingPermits', '{}', 5, bad), 'BAD_SPENDING_LIMIT');
+	assert.equal(code('buildingPermits', { cities: ['austin'] }, 5, 1), null);
+});
 
-	for (const [op, params, expectedCode] of badCases) {
-		assert.throws(
-			() => buildActorPlan(op, params),
-			(err) => err instanceof ValidationFailure && err.code === expectedCode,
-		);
+test('rows come back as they are; one object is one row; nothing is no rows', () => {
+	assert.deepEqual(normalizeDatasetItems([{ a: 1 }, 2]), [{ a: 1 }, { value: 2 }]);
+	assert.deepEqual(normalizeDatasetItems({ a: 1 }), [{ a: 1 }]);
+	assert.deepEqual(normalizeDatasetItems(null), []);
+});
+
+test('live: every product is public on Apify, and every example field, choice and limit is in its form', async () => {
+	for (const [key, p] of Object.entries(PRODUCTS)) {
+		const get = async (path) => { const r = await fetch(`https://api.apify.com/v2/acts/${p.actorId}${path}`); assert.equal(r.status, 200, key); return (await r.json()).data; };
+		const actor = await get(''), build = await get('/builds/default'), raw = build.inputSchema ?? build.actorDefinition.input;
+		assert.equal(actor.isPublic, true, key);
+		assert.equal(actor.username, 'civicdataforge', key);
+		const fields = (typeof raw === 'string' ? JSON.parse(raw) : raw).properties;
+		for (const [f, v] of Object.entries(JSON.parse(p.example))) {
+			assert.ok(fields[f], `${key}: ${f}`);
+			const allowed = fields[f].enum ?? fields[f].items?.enum;
+			if (allowed) for (const x of [v].flat()) assert.ok(allowed.includes(x), `${key}: ${f} = ${x}`);
+		}
+		if (p.limitField) assert.equal(fields[p.limitField]?.type, 'integer', key);
 	}
 });

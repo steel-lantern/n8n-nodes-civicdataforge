@@ -1,20 +1,124 @@
 export const APIFY_BASE = 'https://api.apify.com/v2/acts';
 
-export type OperationId =
-	| 'aiCitationQa'
-	| 'atsJobs'
-	| 'buildingPermits'
-	| 'bulkEmailVerifier'
-	| 'googleAdsTransparency'
-	| 'linkedinAds'
-	| 'mobileReleaseBugs'
-	| 'retailPriceWatch'
-	| 'rfpAlerts'
-	| 'shortformTranscripts';
+export interface Product {
+	/** Apify's permanent id, so a changed product address cannot break a workflow. */
+	actorId: string;
+	name: string;
+	description: string;
+	/** The input field that limits the rows, or '' where the list you send decides. */
+	limitField: string;
+	example: string;
+}
+
+export const PRODUCTS: Record<string, Product> = {
+	buildingPermits: {
+		actorId: '18hyegDfTBICzushC',
+		name: 'Building Permits',
+		description: 'New permits with contractor, project value, trade and address',
+		limitField: 'maxResults',
+		example: '{"cities": ["austin"], "trades": ["Roofing"], "stage": "issued", "issuedWithinDays": 30, "contact": "phone"}',
+	},
+	childCare: {
+		actorId: 'DDy9hjKyAsSXiGG8E',
+		name: 'Child Care Centers',
+		description: 'License files of 15 states',
+		limitField: 'maxRecords',
+		example: '{"states": ["NJ"], "careType": "centers", "contact": "both"}',
+	},
+	contractorLicenses: {
+		actorId: '0PasYNnYX2j6a6eaj',
+		name: 'Contractor Licenses',
+		description: 'Check licenses in 14 states and New York City, or list licensed contractors',
+		limitField: 'maxResults',
+		example: '{"licenseState": "CA", "jurisdictions": ["ca_cslb"], "coverageEndsWithinDays": 30, "requirePhoneOrEmail": true}',
+	},
+	distressedProperty: {
+		actorId: '5Ne1jNQCukLW4offn',
+		name: 'Distressed Property',
+		description: 'Unpaid tax, foreclosure, vacant and code violation records with the owner',
+		limitField: 'maxRows',
+		example: '{"list": "distressed", "cities": ["cleveland"], "onlyWithOwner": true}',
+	},
+	epaFacilities: {
+		actorId: '8KrgJjVYCfBmDtdlB',
+		name: 'EPA Facilities',
+		description: 'Violations, penalties and inspections',
+		limitField: 'maxFacilities',
+		example: '{"searchStates": ["TX"], "penaltyWithinDays": 365, "minPenaltiesUsd": 10000, "sortBy": "latest_penalty"}',
+	},
+	floridaRentals: {
+		actorId: 'DcVHAhDzE2eVnmHMg',
+		name: 'Florida Vacation Rental Licenses',
+		description: 'State licenses joined to county tax rolls',
+		limitField: 'maxRecords',
+		example: '{"county": "Osceola", "status": "current", "contact": "phone"}',
+	},
+	governmentBids: {
+		actorId: 'dRzaf5qOch8UFqyst',
+		name: 'Government Contracts and Bids',
+		description: 'SAM.gov, state, city and school bids, and federal grants',
+		limitField: 'maxResults',
+		example: '{"keyword": "cybersecurity", "source": "all"}',
+	},
+	healthcareExclusions: {
+		actorId: 'tjDCKBrcuGaVcf62A',
+		name: 'Healthcare Exclusions',
+		description: 'Names against the OIG and New York Medicaid lists. A person must review each match',
+		limitField: '',
+		example: '{"mode": "screen", "names": "1 Best Care Inc", "stateLists": ["ny"]}',
+	},
+	nycFilmPermits: {
+		actorId: 'ImmRrE4Msebkpm1KZ',
+		name: 'New York City Film Permits',
+		description: 'Shoots by borough, ZIP, street and date',
+		limitField: 'maxRecords',
+		example: '{"boroughs": ["Manhattan"], "categories": ["Film"]}',
+	},
+	restaurants: {
+		actorId: 'bBZtR2jMMwiavqSBk',
+		name: 'Restaurants',
+		description: 'New openings and failed health inspections',
+		limitField: 'maxRows',
+		example: '{"list": "new", "cities": ["florida"], "days": 30}',
+	},
+	sanctionsCheck: {
+		actorId: 'c8kc65IZxqSTdCrRD',
+		name: 'Sanctions Check',
+		description: 'Names against US, UK and EU lists. A person must review each match',
+		limitField: '',
+		example: '{"names": "Huawei Technologies", "lists": ["us", "uk", "eu", "un"]}',
+	},
+	shortTermRentals: {
+		actorId: 'NJbyqWXpegfaImequ',
+		name: 'Short-Term Rental Permits',
+		description: 'Rental owners and managers from official permit lists',
+		limitField: 'maxLeads',
+		example: '{"outputMode": "host_leads", "hostCities": ["Orlando, FL"], "hostContact": "email"}',
+	},
+	texasChildCare: {
+		actorId: 'RgxfuTacueSbESAJL',
+		name: 'Texas Child Care',
+		description: 'Licensed operations with contacts and inspections',
+		limitField: 'maxRecords',
+		example: '{"city": "Houston", "operationType": "centers", "contact": "phone"}',
+	},
+	truckingCompanies: {
+		actorId: 'UdKps4KmHts85rUGK',
+		name: 'Trucking Companies and Brokers',
+		description: 'Check carriers by USDOT, MC number or name, or list them by insurance and license events',
+		limitField: 'maxResults',
+		example: '{"mode": "insurance_renewals", "states": ["TX", "FL"]}',
+	},
+	westHollywoodFilmPermits: {
+		actorId: 'f4Id11WUxHCDYsUmr',
+		name: 'West Hollywood Film Permits',
+		description: 'Productions with company, date and street',
+		limitField: 'maxRecords',
+		example: '{}',
+	},
+};
 
 export interface ActorRequestPlan {
-	operation: OperationId;
-	actorSlug: string;
 	url: string;
 	timeoutMs: number;
 	body: Record<string, unknown>;
@@ -29,184 +133,35 @@ export class ValidationFailure extends Error {
 	}
 }
 
-export function parseList(raw: unknown): string[] {
-	if (Array.isArray(raw)) {
-		return raw.map((item) => String(item ?? '').trim()).filter(Boolean);
+function parseFilters(raw: unknown): Record<string, unknown> {
+	const wrong = () => new ValidationFailure('FILTERS_NOT_JSON', 'Filters must be a valid JSON object, for example {"states": ["TX"]}.');
+	let value: unknown = raw;
+	if (typeof raw === 'string') {
+		try {
+			value = raw.trim() ? JSON.parse(raw) : {};
+		} catch {
+			throw wrong();
+		}
 	}
-	if (typeof raw !== 'string') return [];
-	return raw
-		.split(/[\r\n,]+/)
-		.map((item) => item.trim())
-		.filter(Boolean);
+	if (!value || typeof value !== 'object' || Array.isArray(value)) throw wrong();
+	return { ...(value as Record<string, unknown>) };
 }
 
-export function clampInt(raw: unknown, fallback: number, min: number, max: number): number {
-	const num = Number(raw);
-	if (!Number.isFinite(num)) return fallback;
-	return Math.min(max, Math.max(min, Math.trunc(num)));
-}
-
-export function buildActorPlan(
-	operation: OperationId,
-	params: Record<string, unknown>,
-): ActorRequestPlan {
-	let actorSlug = '';
-	let timeoutMs = 120_000;
-	let body: Record<string, unknown> = {};
-
-	switch (operation) {
-		case 'aiCitationQa': {
-			actorSlug = 'civicdataforge~ai-citation-qa';
-			const urls = parseList(params.urls);
-			const answerText = String(params.answerText ?? '').trim();
-			const expectedTerms = parseList(params.expectedTerms);
-			if (!urls.length && !answerText) {
-				throw new ValidationFailure('MISSING_URLS', 'Provide at least one URL or AI answer text.');
-			}
-			body = {
-				...(urls.length ? { urls } : {}),
-				...(answerText ? { answerText } : {}),
-				...(expectedTerms.length ? { expectedTerms } : {}),
-			};
-			break;
-		}
-		case 'atsJobs': {
-			actorSlug = 'civicdataforge~job-feed-cleanup';
-			const boards = parseList(params.boards);
-			if (!boards.length) {
-				throw new ValidationFailure('MISSING_BOARDS', 'Provide at least one board (e.g. greenhouse:stripe, ashby:notion).');
-			}
-			const keyword = String(params.keyword ?? '').trim();
-			body = {
-				boards,
-				...(keyword ? { keyword } : {}),
-				maxJobsPerBoard: clampInt(params.maxJobsPerBoard, 50, 1, 500),
-				watchlist: String(params.watchlist ?? 'ats-live').trim() || 'ats-live',
-				onlyNewSinceLastRun: params.onlyNewSinceLastRun === true,
-			};
-			break;
-		}
-		case 'buildingPermits': {
-			actorSlug = 'civicdataforge~permit-milestone-leads';
-			const city = String(params.city ?? 'chicago').trim().toLowerCase();
-			body = {
-				city,
-				limit: clampInt(params.limit, 25, 1, 2000),
-				minEstimatedCost: clampInt(params.minEstimatedCost, 0, 0, 100_000_000),
-				includeStreet: params.includeStreet !== false,
-				...(city === 'nyc' ? { borough: String(params.borough ?? 'brooklyn').toLowerCase(), watchlist: String(params.watchlist ?? 'nyc-brooklyn').trim() || 'nyc-brooklyn' } : {}),
-			};
-			break;
-		}
-		case 'bulkEmailVerifier': {
-			actorSlug = 'civicdataforge~bulk-email-verifier-deliverability';
-			const emails = parseList(params.emails);
-			if (!emails.length) {
-				throw new ValidationFailure('MISSING_EMAILS', 'Provide at least one email address to verify.');
-			}
-			body = {
-				emails,
-				checkSmtp: params.checkSmtp !== false,
-				checkCatchAll: params.checkCatchAll !== false,
-				deduplicate: true,
-			};
-			break;
-		}
-		case 'googleAdsTransparency': {
-			actorSlug = 'civicdataforge~google-ads-transparency-all-in';
-			const domains = parseList(params.domains);
-			if (!domains.length) {
-				throw new ValidationFailure('MISSING_DOMAINS', 'Provide at least one advertiser domain (e.g. hubspot.com).');
-			}
-			body = {
-				domains,
-				region: String(params.region ?? '2840').trim() || '2840',
-				maxAdsPerTarget: clampInt(params.maxAdsPerTarget, 40, 1, 500),
-				auditLandingPage: params.auditLandingPage === true,
-			};
-			break;
-		}
-		case 'linkedinAds': {
-			actorSlug = 'civicdataforge~linkedin-ad-change-watch';
-			timeoutMs = 180_000;
-			const keyword = String(params.keyword ?? '').trim();
-			const advertiser = String(params.advertiser ?? '').trim();
-			if (!keyword && !advertiser) {
-				throw new ValidationFailure('MISSING_LINKEDIN_QUERY', 'Provide an advertiser name or keyword.');
-			}
-			body = {
-				...(advertiser ? { advertiser } : {}),
-				...(keyword ? { keyword } : {}),
-				maxAds: clampInt(params.maxAds, 10, 1, 500),
-				mode: String(params.mode ?? 'all'),
-				enrichLandingPage: params.enrichLandingPage === true,
-				...(params.watchlist ? { watchlist: String(params.watchlist).trim() } : {}),
-			};
-			break;
-		}
-		case 'mobileReleaseBugs': {
-			actorSlug = 'civicdataforge~mobile-release-incident-feed';
-			const appId = String(params.appId ?? '').trim();
-			if (!appId) {
-				throw new ValidationFailure('MISSING_APP_ID', 'Provide an iOS App Store ID or Google Play package ID.');
-			}
-			body = {
-				appId,
-				platform: String(params.platform ?? 'ios').toLowerCase() === 'android' ? 'android' : 'ios',
-				country: String(params.country ?? 'us').trim().toLowerCase() || 'us',
-				maxReviews: clampInt(params.maxReviews, 100, 10, 500),
-			};
-			break;
-		}
-		case 'retailPriceWatch': {
-			actorSlug = 'civicdataforge~retail-price-stock-watch';
-			const productUrls = parseList(params.productUrls);
-			if (!productUrls.length) {
-				throw new ValidationFailure('MISSING_PRODUCT_URLS', 'Provide at least one product or Shopify collection URL.');
-			}
-			body = {
-				productUrls,
-				maxCatalogProducts: clampInt(params.maxCatalogProducts, 50, 1, 250),
-				watchlist: String(params.watchlist ?? 'retail-live').trim() || 'retail-live',
-			};
-			break;
-		}
-		case 'rfpAlerts': {
-			actorSlug = 'civicdataforge~rfp-amendment-alerts';
-			const keyword = String(params.keyword ?? '').trim();
-			if (!keyword) {
-				throw new ValidationFailure('MISSING_RFP_KEYWORD', 'Provide a search keyword for federal RFPs.');
-			}
-			body = {
-				keyword,
-				maxResults: clampInt(params.maxResults, 20, 1, 100),
-				watchlist: String(params.watchlist ?? 'federal-rfp').trim() || 'federal-rfp',
-			};
-			break;
-		}
-		case 'shortformTranscripts': {
-			actorSlug = 'civicdataforge~shortform-video-transcript-extractor';
-			const videoUrls = parseList(params.videoUrls);
-			if (!videoUrls.length) {
-				throw new ValidationFailure('MISSING_VIDEO_URLS', 'Provide at least one YouTube, TikTok, or Reels URL.');
-			}
-			body = {
-				videoUrls,
-				extractHookAndCta: params.extractHookAndCta !== false,
-				includeTimestamps: params.includeTimestamps !== false,
-			};
-			break;
-		}
-		default:
-			throw new ValidationFailure('UNKNOWN_OPERATION', `Unsupported operation: ${String(operation)}`);
+export function buildActorPlan(productKey: string, filters: unknown, limit: unknown, maxSpendUsd: unknown): ActorRequestPlan {
+	const product = Object.prototype.hasOwnProperty.call(PRODUCTS, productKey) ? PRODUCTS[productKey] : undefined;
+	if (!product) throw new ValidationFailure('UNKNOWN_PRODUCT', `CivicDataForge has no product "${productKey}".`);
+	const body = parseFilters(filters);
+	if (product.limitField) {
+		const rows = Number(limit);
+		if (!Number.isInteger(rows) || rows < 1) throw new ValidationFailure('BAD_LIMIT', 'Limit must be a whole number of 1 or more.');
+		body[product.limitField] = rows;
 	}
-
-	const timeoutSec = Math.floor(timeoutMs / 1000);
+	// An empty or wrong spending limit stops here. It never means "no limit".
+	const spend = Number(maxSpendUsd);
+	if (!Number.isFinite(spend) || spend <= 0) throw new ValidationFailure('BAD_SPENDING_LIMIT', 'Spending Limit must be more than 0 US dollars.');
 	return {
-		operation,
-		actorSlug,
-		url: `${APIFY_BASE}/${actorSlug}/run-sync-get-dataset-items?timeout=${timeoutSec}`,
-		timeoutMs,
+		url: `${APIFY_BASE}/${product.actorId}/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=${spend}`,
+		timeoutMs: 295_000,
 		body,
 	};
 }

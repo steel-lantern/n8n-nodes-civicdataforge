@@ -3,37 +3,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { CivicDataForge } = require('../dist/nodes/CivicDataForge/CivicDataForge.node.js');
-const { buildActorPlan } = require('../dist/nodes/CivicDataForge/core.js');
+const { PRODUCTS } = require('../dist/nodes/CivicDataForge/core.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
-test('node opts into usableAsTool and defines 4 resources with 10 total operations', () => {
-	const node = new CivicDataForge();
-	assert.equal(node.description.usableAsTool, true);
-
-	const resourceProp = node.description.properties.find((p) => p.name === 'resource');
-	assert.ok(resourceProp && Array.isArray(resourceProp.options));
-	assert.equal(resourceProp.options.length, 4);
-
-	const opProps = node.description.properties.filter((p) => p.name === 'operation');
-	assert.equal(opProps.length, 4);
-
-	const allOps = opProps.flatMap((p) => p.options.map((o) => o.value));
-	assert.equal(allOps.length, 10);
-	assert.equal(new Set(allOps).size, 10);
-
-	for (const op of allOps) {
-		assert.doesNotThrow(
-			() => {
-				try {
-					buildActorPlan(op, {});
-				} catch (err) {
-					if (err && err.code === 'UNKNOWN_OPERATION') throw err;
-				}
-			},
-			`Operation ${op} must be handled by buildActorPlan`,
-		);
-	}
+test('node opts into usableAsTool, new steps use version 2, and every product has its own filter example', () => {
+	const { description: d } = new CivicDataForge();
+	assert.equal(d.usableAsTool, true);
+	assert.equal(d.defaultVersion, 2);
+	const values = d.properties.find((p) => p.name === 'product').options.map((o) => o.value);
+	assert.deepEqual(values, Object.keys(PRODUCTS));
+	const filters = d.properties.filter((p) => p.name === 'filters');
+	assert.deepEqual(filters.flatMap((f) => f.displayOptions.show.product), values);
+	for (const f of filters) assert.equal(f.default, PRODUCTS[f.displayOptions.show.product[0]].example);
 });
 
 test('package.json has zero external runtime dependencies for n8n Cloud verification', () => {
